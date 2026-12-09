@@ -138,6 +138,14 @@ def main():
         caps.append(f'      <div class="cap clip" id="cap{k+1:03d}" data-start="{a}" data-duration="{round(b - a, 3)}" data-track-index="4">'
                     f'<span>{esc(c["text"])}</span></div>')
 
+    # ---- location / venue tags: a bigger line in the caption colour + a white sub-line, popped in on the beat
+    for k, ti in enumerate(edl.get("titles", [])):
+        a, b = round(ti["start"], 3), round(ti["end"], 3)
+        sub = f'<div class="t-sub">{esc(ti["sub"])}</div>' if ti.get("sub") else ""
+        caps.append(f'      <div class="title clip" id="ttl{k+1:02d}" data-start="{a}" data-duration="{round(b - a, 3)}" data-track-index="4" '
+                    f'style="top:{ti.get("top", 760)}px"><div class="t-in" id="ttl{k+1:02d}-in"><div class="t-main">{esc(ti["text"])}</div>{sub}</div></div>')
+        anim.append(f'  titleIn("#ttl{k+1:02d}-in", {a});')
+
     # ---- end card (optional)
     end = edl.get("end")
     endhtml = ""

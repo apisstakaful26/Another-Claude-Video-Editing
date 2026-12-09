@@ -34,6 +34,13 @@
       .cap span { display: inline-block; font: 800 56px/1.12 Montserrat, sans-serif; color: var(--cap); letter-spacing: -0.005em;
         text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), 0 3px 12px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.5); }
 
+      /* ---------- location / venue tag (optional, max one or two per video) ---------- */
+      .title { position: absolute; left: 60px; right: 60px; text-align: center; z-index: 520; pointer-events: none; }
+      .title .t-main { font: 800 92px/1.02 Montserrat, sans-serif; color: var(--cap); letter-spacing: -0.02em;
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3), 0 6px 22px rgba(0, 0, 0, 0.6), 0 0 3px rgba(0, 0, 0, 0.5); }
+      .title .t-sub { margin-top: 18px; font: 700 54px/1.1 Montserrat, sans-serif; color: #fff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.6); }
+
       /* ---------- end card (optional) ---------- */
       #endcard { position: absolute; inset: 0; z-index: 600; background: var(--cap); display: flex; align-items: center; justify-content: center; }
       #end-in { display: flex; flex-direction: column; align-items: center; gap: 34px; }
@@ -93,6 +100,10 @@
         };
         const fill = (sel, t, x, y, s) =>
           tl.fromTo(sel, { x: 0, y: 0 }, { x, y, scale: s, rotation: 0, duration: 0.16, ease: "power3.in", ...ON }, t);
+        const titleIn = (sel, t) => {
+          tl.fromTo(sel + " .t-main", { scale: 0.82, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", ...ON }, t);
+          tl.fromTo(sel + " .t-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", ...ON }, t + 0.2);
+        };
         const endIn = (t) => tl.fromTo("#end-in", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)", ...ON }, t);
 
 {{ANIM}}

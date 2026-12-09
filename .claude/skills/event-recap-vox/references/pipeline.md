@@ -49,6 +49,7 @@ Paths inside `edl.json` are relative to the project folder (`work/<name>/`). Put
     { "src": "../../input/IMG_0440.MOV", "in": 4.0, "dur": 0.8, "fx": "push", "push": 1.08 }
   ],
   "captions": [ { "start": 0.10, "end": 1.50, "text": "Hai semua, kami kat sini" } ],  // written by captions.py
+  "titles": [ { "start": 34.45, "end": 38.9, "text": "Nama Tempat", "sub": "Pizza & Drinks", "top": 300 } ],  // optional venue tag: 92 px caption colour + white sub-line, pops in; place it over a dark, calm part of the frame (never on a yellow subject)
   "sfx": [ { "t": 18.2, "kind": "pop", "gain": 0.8 } ],            // optional extra SFX: push | spin | whip | rip | click | pop
   "end": { "enabled": false, "dur": 1.6, "logo": "assets/img/logo.png", "name": "NAMA BRAND", "line": "namabrand.com" },
   "tail": 0                            // extra seconds after the last shot (end card time)
