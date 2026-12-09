@@ -20,7 +20,11 @@ MAXW, MAXC, PAUSE = 4, 24, 0.3
 def transcribe(wav, lang, model, prompt):
     from faster_whisper import WhisperModel
     m = WhisperModel(model, device="auto", compute_type="int8")
-    segs, _ = m.transcribe(str(wav), language=None if lang == "auto" else lang, word_timestamps=True,
+    import subprocess, numpy as np   # decode with ffmpeg: some PyAV builds break faster-whisper's own decoder
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.float32)
+    segs, _ = m.transcribe(audio, language=None if lang == "auto" else lang, word_timestamps=True,
                            vad_filter=True, initial_prompt=prompt or None)
     words = []
     for s in segs:
@@ -29,18 +33,27 @@ def transcribe(wav, lang, model, prompt):
     return words
 
 def chunk(words):
+    """Group words into caption chunks (see the module docstring)."""
     out, cur = [], []
     def flush():
-        if cur:
-            out.append({"start": cur[0]["s"], "last": cur[-1]["e"], "text": " ".join(x["w"] for x in cur)})
-            cur.clear()
-    for i, w in enumerate(words):
+        if not cur:
+            return
+        text = " ".join(x["w"] for x in cur)
+        prev = out[-1] if out else None
+        # a lone trailing word ("lah.", "Coke.") joins the previous chunk when that chunk is still mid-sentence
+        if prev and len(cur) == 1 and not re.search(r"[.?!]$", prev["text"]) and len(prev["text"]) + len(text) < 28 \
+                and cur[0]["s"] - prev["last"] < PAUSE:
+            prev["text"] += " " + text; prev["last"] = cur[0]["e"]
+        else:
+            out.append({"start": cur[0]["s"], "last": cur[-1]["e"], "text": text})
+        cur.clear()
+    for w in words:
         if cur:
             text = " ".join(x["w"] for x in cur + [w])
             if len(cur) >= MAXW or len(text) > MAXC or w["s"] - cur[-1]["e"] > PAUSE:
                 flush()
         cur.append(w)
-        if re.search(r"[.?!,]$", w["w"]):
+        if re.search(r"[.?!]$", w["w"]) or (re.search(r",$", w["w"]) and len(cur) >= 2):
             flush()
     flush()
     for k, c in enumerate(out):
@@ -48,7 +61,9 @@ def chunk(words):
         end = min(nxt, c["last"] + 0.25) if nxt - c["last"] > 0.6 else nxt
         c["end"] = round(max(end, c["start"] + 0.4), 3)
         t = c["text"]
-        c["text"] = t[:1].upper() + t[1:]
+        if k == 0 or re.search(r"[.?!]$", out[k - 1]["text"]):
+            t = t[:1].upper() + t[1:]
+        c["text"] = t
         del c["last"]
     return out
 
