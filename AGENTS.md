@@ -23,6 +23,7 @@ Talk to the student in Bahasa Melayu (casual, like Coach Am) unless they write i
 | `long-form-video` | "Long-Form Video" | 3–10 min YouTube vlog: a cold-open hook from the climax line, full-screen analogy stages, behind-the-head scenes; also cuts 9:16 Shorts |
 | `orangy-blues` | "Orangy Blues" | Long 9:16 talking-head clip (1–3 min): big orange words behind the head, an analogy animation per idea, a different card layout per section, full-screen B-roll, trailer-style music, blurred "Result & Feedback" outro |
 | `premium-black` | "Premium Black" | Premium black and white: the presenter alternates with full-frame black stages (drifting contour lines, Playfair italic + Archivo Black lines, white line art), giant white words behind the head, glass holograms on the open side, a chat-bubble hook, a calm head-pivot camera and a quiet mix. 16:9 first, then 9:16 from the same build |
+| `event-recap-vox` | "Event Recap" | 9:16 event / booth recap: a host asks guests quick questions, the interview audio is the spine, cuts every ~0.6 s to event B-roll, one-phrase yellow Montserrat captions, torn-paper bursts, photo-card stack, zoom-blur and spin moves, one-word answer montage, product as the last shot |
 
 ### Motion Ad (100 % motion: voice-over, plus at most a few photos)
 | Skill | Say | Look |

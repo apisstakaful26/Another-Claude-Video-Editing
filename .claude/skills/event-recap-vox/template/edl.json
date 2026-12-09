@@ -1,0 +1,280 @@
+{
+  "project": "event-recap-demo",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 7,
+  "brand": {
+    "caption": "#F4DE18"
+  },
+  "caption_top": 1330,
+  "audio": "assets/audio/mix.wav",
+  "music": null,
+  "bpm": 112,
+  "music_under_db": 19,
+  "dialog": [],
+  "dialog_offset": 0,
+  "gap": 0.12,
+  "shots": [
+    {
+      "src": "input/demo/host.mp4",
+      "in": 0.5,
+      "dur": 1.5,
+      "fx": "cut",
+      "note": "HOOK: host to camera, product in hand"
+    },
+    {
+      "src": "input/demo/venue.mp4",
+      "in": 1.0,
+      "dur": 0.8,
+      "fx": "cut",
+      "note": "where: venue sign / entrance"
+    },
+    {
+      "src": "input/demo/crowd.mp4",
+      "in": 1.5,
+      "dur": 1.0,
+      "fx": "stack",
+      "stills": [
+        {
+          "src": "input/demo/venue.mp4",
+          "t": 3.0
+        },
+        {
+          "src": "input/demo/booth.mp4",
+          "t": 2.0
+        },
+        {
+          "src": "input/demo/activity.mp4",
+          "t": 3.5
+        },
+        {
+          "src": "input/demo/crowd.mp4",
+          "t": 4.5
+        }
+      ],
+      "note": "photo-card stack lands on the crowd"
+    },
+    {
+      "src": "input/demo/booth.mp4",
+      "in": 0.8,
+      "dur": 1.0,
+      "fx": "push",
+      "note": "with who: brand booth"
+    },
+    {
+      "src": "input/demo/product.mp4",
+      "in": 1.0,
+      "dur": 0.8,
+      "fx": "push",
+      "push": 1.08,
+      "note": "product push-in"
+    },
+    {
+      "src": "input/demo/host.mp4",
+      "in": 3.0,
+      "dur": 1.4,
+      "fx": "cut",
+      "note": "QUESTION: host asks guest 1"
+    },
+    {
+      "src": "input/demo/activity.mp4",
+      "in": 2.0,
+      "dur": 1.0,
+      "fx": "torn",
+      "stills": [
+        {
+          "src": "input/demo/crowd.mp4",
+          "t": 2.0
+        },
+        {
+          "src": "input/demo/guest1.mp4",
+          "t": 1.0
+        },
+        {
+          "src": "input/demo/venue.mp4",
+          "t": 3.0
+        },
+        {
+          "src": "input/demo/booth.mp4",
+          "t": 5.0
+        }
+      ],
+      "note": "torn-paper burst"
+    },
+    {
+      "src": "input/demo/guest1.mp4",
+      "in": 1.0,
+      "dur": 1.5,
+      "fx": "cut",
+      "note": "ANSWER: guest 1"
+    },
+    {
+      "src": "input/demo/product.mp4",
+      "in": 3.0,
+      "dur": 1.0,
+      "fx": "spin",
+      "note": "product to the lens, whip-spin"
+    },
+    {
+      "src": "input/demo/guest2.mp4",
+      "in": 1.0,
+      "dur": 1.4,
+      "fx": "spin",
+      "note": "QUESTION 2 lands from the spin"
+    },
+    {
+      "src": "input/demo/activity.mp4",
+      "in": 4.0,
+      "dur": 1.2,
+      "fx": "whip",
+      "note": "B-roll of the activity"
+    },
+    {
+      "src": "input/demo/crowd.mp4",
+      "in": 5.0,
+      "dur": 1.0,
+      "fx": "cut",
+      "note": "crowd reaction"
+    },
+    {
+      "src": "input/demo/host.mp4",
+      "in": 5.0,
+      "dur": 1.4,
+      "fx": "cut",
+      "note": "QUESTION 3: one word for the vibe?"
+    },
+    {
+      "src": "input/demo/crowd.mp4",
+      "in": 3.0,
+      "dur": 0.8,
+      "fx": "push",
+      "note": "ANSWER montage 1"
+    },
+    {
+      "src": "input/demo/guest1.mp4",
+      "in": 4.0,
+      "dur": 0.8,
+      "fx": "cut",
+      "note": "ANSWER montage 2"
+    },
+    {
+      "src": "input/demo/venue.mp4",
+      "in": 5.0,
+      "dur": 0.8,
+      "fx": "cut",
+      "note": "ANSWER montage 3"
+    },
+    {
+      "src": "input/demo/guest2.mp4",
+      "in": 4.0,
+      "dur": 0.8,
+      "fx": "cut",
+      "note": "ANSWER montage 4"
+    },
+    {
+      "src": "input/demo/product.mp4",
+      "in": 5.0,
+      "dur": 1.8,
+      "fx": "cut",
+      "push": 1.1,
+      "note": "product hero close: last line"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 1.5,
+      "text": "Hai semua, kami kat sini"
+    },
+    {
+      "start": 1.5,
+      "end": 2.3,
+      "text": "di Nama Event"
+    },
+    {
+      "start": 2.3,
+      "end": 3.3,
+      "text": "Kuala Lumpur"
+    },
+    {
+      "start": 3.3,
+      "end": 5.1,
+      "text": "bersama Nama Brand."
+    },
+    {
+      "start": 5.15,
+      "end": 6.5,
+      "text": "Apa produk kegemaran"
+    },
+    {
+      "start": 6.5,
+      "end": 7.5,
+      "text": "awak hari ni?"
+    },
+    {
+      "start": 7.55,
+      "end": 9.0,
+      "text": "Yang original!"
+    },
+    {
+      "start": 9.0,
+      "end": 10.0,
+      "text": "Memang klasik."
+    },
+    {
+      "start": 10.05,
+      "end": 11.4,
+      "text": "Apa paling seronok?"
+    },
+    {
+      "start": 11.4,
+      "end": 12.6,
+      "text": "Aktiviti dia!"
+    },
+    {
+      "start": 13.6,
+      "end": 14.3,
+      "text": "Satu perkataan"
+    },
+    {
+      "start": 14.3,
+      "end": 15.0,
+      "text": "untuk vibe hari ni?"
+    },
+    {
+      "start": 15.0,
+      "end": 15.8,
+      "text": "Meriah."
+    },
+    {
+      "start": 15.8,
+      "end": 16.6,
+      "text": "Santai."
+    },
+    {
+      "start": 16.6,
+      "end": 17.4,
+      "text": "Best gila."
+    },
+    {
+      "start": 17.4,
+      "end": 18.2,
+      "text": "Hidup!"
+    },
+    {
+      "start": 18.2,
+      "end": 20.0,
+      "text": "Suka sangat."
+    }
+  ],
+  "sfx": [],
+  "end": {
+    "enabled": false,
+    "dur": 1.6,
+    "logo": null,
+    "name": "NAMA BRAND",
+    "line": "namabrand.com"
+  },
+  "tail": 0
+}
