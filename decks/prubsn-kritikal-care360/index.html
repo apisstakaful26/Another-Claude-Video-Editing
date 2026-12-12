@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PruBSN Kritikal Care360 — Pitch Deck</title>
+<style>
+  :root{
+    --red:#E0362C; --red-soft:#FDE8E6;
+    --teal:#2F95A3; --teal-d:#1D6C77; --teal-soft:#E3F3F5;
+    --gold:#C99A2E; --brown:#6E5318; --gold-soft:#F7EFD9;
+    --ink:#0F1A20; --ink2:#1A2A33; --muted:#5D6B73; --line:#E3E7EA; --paper:#FAF8F5;
+    --green:#3E8E4E; --purple:#6B3FA0; --sky:#3FA7D6; --navy:#3A5579; --orange:#E39431;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0b1115;font-family:"Inter","Inter Display",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;
+         background:#fff;overflow:hidden;display:none;padding:96px 120px}
+  .slide.active{display:block}
+  .display{font-family:"Inter Display","Inter",sans-serif;letter-spacing:-0.02em}
+  .kicker{font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .kicker.teal{color:var(--teal)}
+  h1.title{font-family:"Inter Display","Inter";font-size:72px;line-height:1.04;font-weight:800;letter-spacing:-0.03em;margin-top:18px}
+  .sub{font-size:28px;color:var(--muted);margin-top:18px;line-height:1.4;max-width:1300px}
+  .r{color:var(--red)} .t{color:var(--teal)} .g{color:var(--gold)}
+  .brand{position:absolute;right:120px;top:84px;text-align:right;font-weight:800;font-size:22px;letter-spacing:.02em}
+  .brand small{display:block;font-weight:600;font-size:13px;letter-spacing:.42em;color:var(--muted);margin-top:4px;border-top:2px solid #cfd5d9;padding-top:6px}
+  .pageno{position:absolute;right:120px;bottom:52px;font-size:18px;color:#9aa6ad;font-weight:600}
+  .foot{position:absolute;left:120px;bottom:52px;font-size:16px;color:#9aa6ad}
+  .dark{background:radial-gradient(1200px 800px at 85% 10%,#1d3a44 0%,transparent 60%),radial-gradient(900px 700px at 0% 100%,#3a1612 0%,transparent 60%),var(--ink);color:#fff}
+  .dark .sub{color:#b8c4ca} .dark .brand small{color:#9fb0b8;border-color:#34474f} .dark .pageno,.dark .foot{color:#5f727b}
+  .pn{font-weight:800}
+  .pn .p{color:var(--red)} .pn .b{color:var(--teal)}
+
+  /* cover */
+  .cover-title{font-family:"Inter Display";font-weight:800;font-size:132px;line-height:.98;letter-spacing:-0.04em;margin-top:30px}
+  .cover-title .care{display:block;color:#fff}
+  .pill{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:22px}
+  /* cards */
+  .card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:0 20px 50px -30px rgba(15,26,32,.35)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .big{font-family:"Inter Display";font-weight:800;letter-spacing:-0.04em;line-height:1}
+  .chip{display:inline-block;padding:8px 18px;border-radius:999px;font-size:18px;font-weight:700;letter-spacing:.04em}
+  table{border-collapse:collapse;width:100%}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide dark">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div style="position:absolute;left:120px;top:250px;width:1000px">
+    <div class="kicker" style="color:#ff8d84">Critical Illness Protection</div>
+    <div class="cover-title"><span class="pn"><span class="p">Pru</span><span class="b">BSN</span></span><span class="care">Kritikal Care360</span></div>
+    <p style="font-size:36px;line-height:1.35;color:#c9d4d9;margin-top:40px;max-width:900px">Protection at <b style="color:#fff">every stage</b> of a critical illness — from early diagnosis to <b style="color:#fff">life beyond recovery</b>.</p>
+    <div style="display:flex;gap:16px;margin-top:56px">
+      <span class="pill" style="background:var(--red);color:#fff">Early → Late Stage CI</span>
+      <span class="pill" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)">Coverage that grows</span>
+      <span class="pill" style="background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)">Rewards beyond survival</span>
+    </div>
+  </div>
+  <svg id="ring" viewBox="0 0 700 700" style="position:absolute;right:90px;top:210px;width:700px;height:700px"></svg>
+  <div class="foot" style="color:#7d9099">Presented by: <b style="color:#c9d4d9">[Your name]</b> · [Phone / WhatsApp] · [Agency code]</div>
+</section>
+
+<!-- 2 BIG 3 -->
+<section class="slide">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker">The reality in Malaysia</div>
+  <h1 class="title">Three illnesses drive<br>most critical illness claims.</h1>
+  <div class="grid3" style="margin-top:64px">
+    <div class="card" style="border-top:10px solid var(--red)">
+      <div class="chip" style="background:var(--red-soft);color:var(--red)">HEART DISEASE</div>
+      <div class="big" style="font-size:150px;color:var(--red);margin-top:28px">#1</div>
+      <p style="font-size:27px;line-height:1.45;margin-top:22px">Malaysia's <b>#1 killer in 2024</b> — affecting even those in their <b>20s and 30s</b>.</p>
+    </div>
+    <div class="card" style="border-top:10px solid var(--teal)">
+      <div class="chip" style="background:var(--teal-soft);color:var(--teal-d)">CANCER</div>
+      <div class="big" style="font-size:150px;color:var(--teal);margin-top:28px">51,650</div>
+      <p style="font-size:27px;line-height:1.45;margin-top:22px">people <b>newly diagnosed in 2022</b>. Top 3: breast (18%), colorectal (14%), lung (10%).</p>
+    </div>
+    <div class="card" style="border-top:10px solid var(--gold)">
+      <div class="chip" style="background:var(--gold-soft);color:var(--brown)">STROKE</div>
+      <div class="big" style="font-size:150px;color:var(--gold);margin-top:28px">1 in 4</div>
+      <p style="font-size:27px;line-height:1.45;margin-top:22px">Malaysians expected to suffer a stroke <b>by 2040</b>. Today, <b>32 deaths occur daily</b>.</p>
+    </div>
+  </div>
+  <div style="margin-top:48px;background:var(--ink);color:#fff;border-radius:28px;padding:34px 48px;display:flex;align-items:center;justify-content:space-between">
+    <div style="font-size:30px;font-weight:600">The <span style="color:#ff8d84;font-weight:800">"Big 3"</span> — heart attack, cancer &amp; stroke — contribute to</div>
+    <div class="big" style="font-size:80px;color:#ff8d84">70–80%<span style="font-size:28px;color:#c9d4d9;font-weight:600;letter-spacing:0;margin-left:16px">of CI claims</span></div>
+  </div>
+  <div class="pageno">02</div>
+</section>
+
+<!-- 3 WHAT HAPPENS -->
+<section class="slide dark">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker" style="color:#ff8d84">After the diagnosis</div>
+  <h1 class="title">The illness is only<br>half the battle.</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px">
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:48px">
+      <div class="chip" style="background:var(--red);color:#fff">HIGH COST OF TREATMENT</div>
+      <div class="big" style="font-size:118px;margin-top:30px">RM500,000<span style="color:#ff8d84">+</span></div>
+      <p style="font-size:27px;color:#c9d4d9;margin-top:18px;line-height:1.45">Real headlines: families searching for <b style="color:#fff">over RM500,000</b> to fund cancer treatment — and patients appealing for help with dialysis.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:48px">
+      <div class="chip" style="background:var(--red);color:#fff">RISK OF LOSING INCOME</div>
+      <div class="big" style="font-size:118px;margin-top:30px">≈ 1 in 2</div>
+      <p style="font-size:27px;color:#c9d4d9;margin-top:18px;line-height:1.45"><b style="color:#fff">Almost half</b> of chronic kidney patients in Malaysia lost their jobs. <b style="color:#fff">Cancer</b> is a major contributor to loss of employment.</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:24px;margin-top:40px">
+    <div class="pill" style="flex:1;justify-content:center;padding:26px;background:#3a1a17;color:#ffd3cf;font-size:26px">Can't pay bills &amp; commitments</div>
+    <div class="pill" style="flex:1;justify-content:center;padding:26px;background:#3a1a17;color:#ffd3cf;font-size:26px">Reduced quality of life</div>
+    <div class="pill" style="flex:1;justify-content:center;padding:26px;background:#3a1a17;color:#ffd3cf;font-size:26px">Emotional toll on the family</div>
+  </div>
+  <div class="foot">Sources: Bernama / NST (Feb 2025), FMT, news reports 2025.</div>
+  <div class="pageno">03</div>
+</section>
+
+<!-- 4 PERSONAS -->
+<section class="slide" style="background:var(--paper)">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker">It could be anyone</div>
+  <h1 class="title">What if <span class="r">they</span> are diagnosed tomorrow?</h1>
+  <div style="display:grid;grid-template-columns:1fr 420px 1fr;gap:40px;margin-top:56px;align-items:start">
+    <div class="card" style="padding:40px">
+      <div style="display:flex;align-items:center;gap:22px">
+        <div style="width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:36px">S</div>
+        <div><div style="font-size:36px;font-weight:800">Saleha, <span class="t">30</span></div><div style="font-size:21px;color:var(--muted)">Banker · married, 3 kids · RM10,000/month · KL</div></div>
+      </div>
+      <ul style="list-style:none;margin-top:30px;font-size:23px;line-height:1.4;display:grid;gap:16px">
+        <li>“My income drops to <b class="r">RM5,000</b> after 6 months of MC — how do I pay my mortgage?”</li>
+        <li>“Who takes care of my kids when I'm sick?”</li>
+        <li>“What if I'm asked to leave during a long recovery?”</li>
+        <li>“Will I be a burden to my husband and kids?”</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:18px;padding-top:6px">
+      <div style="text-align:center;font-size:18px;font-weight:700;letter-spacing:.16em;color:var(--muted)">THE IMPACT</div>
+      <div class="pill" style="justify-content:center;padding:26px;border:3px solid var(--red);color:var(--red);font-size:28px;font-weight:800;background:#fff">Loss of income</div>
+      <div class="pill" style="justify-content:center;padding:26px;border:3px solid var(--red);color:var(--red);font-size:28px;font-weight:800;background:#fff">High treatment cost</div>
+      <div class="pill" style="justify-content:center;padding:26px;border:3px solid var(--red);color:var(--red);font-size:28px;font-weight:800;background:#fff">Savings depleted</div>
+      <div class="pill" style="justify-content:center;padding:26px;border:3px solid var(--red);color:var(--red);font-size:28px;font-weight:800;background:#fff">Family security at risk</div>
+    </div>
+    <div class="card" style="padding:40px">
+      <div style="display:flex;align-items:center;gap:22px">
+        <div style="width:84px;height:84px;border-radius:50%;background:var(--ink2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:36px">A</div>
+        <div><div style="font-size:36px;font-weight:800">Adham, <span class="t">35</span></div><div style="font-size:21px;color:var(--muted)">Restaurant owner · newly wed · RM15,000/month · JB</div></div>
+      </div>
+      <ul style="list-style:none;margin-top:30px;font-size:23px;line-height:1.4;display:grid;gap:16px">
+        <li>“How do I keep my business running?”</li>
+        <li>“How do I pay my <b class="r">RM1 million</b> business loan?”</li>
+        <li>“Are my savings enough for treatment?”</li>
+        <li>“What happens to my staff — and my growing family?”</li>
+      </ul>
+    </div>
+  </div>
+  <div style="position:absolute;left:120px;right:120px;bottom:110px;background:var(--red);color:#fff;border-radius:22px;padding:26px;text-align:center;font-size:36px;font-weight:800">All plans need to be changed.</div>
+  <div class="foot">Illustrative personas.</div>
+  <div class="pageno">04</div>
+</section>
+
+<!-- 5 WHY CI -->
+<section class="slide">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker teal">3 main reasons</div>
+  <h1 class="title">Why you need<br><span class="r">critical illness</span> coverage.</h1>
+  <div class="grid3" style="margin-top:140px;gap:60px">
+    <div>
+      <div class="big" style="font-size:240px;color:var(--teal)">1</div>
+      <div style="font-size:44px;font-weight:800;line-height:1.1;margin-top:10px">Income<br>Replacement</div>
+      <p style="font-size:25px;line-height:1.5;color:var(--muted);margin-top:22px">A lump sum to pay bills and commitments during a permanent or temporary loss of income.</p>
+    </div>
+    <div>
+      <div class="big" style="font-size:240px;color:var(--teal)">2</div>
+      <div style="font-size:44px;font-weight:800;line-height:1.1;margin-top:10px">Treatment &amp;<br>Early Recovery</div>
+      <p style="font-size:25px;line-height:1.5;color:var(--muted);margin-top:22px">Pay for treatment. Early diagnosis and treatment can greatly increase survival rates.</p>
+    </div>
+    <div>
+      <div class="big" style="font-size:240px;color:var(--teal)">3</div>
+      <div style="font-size:44px;font-weight:800;line-height:1.1;margin-top:10px">Support the<br>Hidden Cost</div>
+      <p style="font-size:25px;line-height:1.5;color:var(--muted);margin-top:22px">Not only hospital bills — but the <u>other costs</u> too: caretakers, nursing fees and more.</p>
+    </div>
+  </div>
+  <div class="pageno">05</div>
+</section>
+
+<!-- 6 NEEDS VS MARKET -->
+<section class="slide" style="background:var(--paper)">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker">Closing the gap</div>
+  <h1 class="title">What customers need <span style="color:var(--muted);font-weight:600">vs</span> what the market offers.</h1>
+  <table style="margin-top:56px;font-size:26px" id="gap">
+    <thead><tr style="font-size:18px;letter-spacing:.14em;color:var(--muted);text-align:left">
+      <th style="padding:0 0 16px 28px;width:34%">CUSTOMER NEED</th><th style="padding:0 0 16px 28px;width:30%">TYPICAL MARKET</th><th style="padding:0 0 16px 28px">PRUBSN KRITIKAL CARE360</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="pageno">06</div>
+</section>
+
+<!-- 7 KEY BENEFITS -->
+<section class="slide">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker">Introducing</div>
+  <h1 class="title"><span class="pn"><span class="p">Pru</span><span class="b">BSN</span></span> Kritikal Care360 — <span style="color:var(--muted);font-weight:600">7 key benefits</span></h1>
+  <div id="benefits" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px"></div>
+  <div style="position:absolute;left:120px;bottom:52px;display:flex;align-items:center;gap:12px;font-size:19px;color:var(--muted)"><span class="chip" style="background:#FFF3D6;color:#8a6410;font-size:15px">★ 1ST IN MARKET</span> as stated in product material</div>
+  <div class="pageno">07</div>
+</section>
+
+<!-- 8 STRUCTURE -->
+<section class="slide">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker teal">Basic plan</div>
+  <h1 class="title">10 major CI categories.<br><span class="r">Covered at every stage.</span></h1>
+  <div style="display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:50px">
+    <div style="background:var(--teal);border-radius:36px;padding:28px;display:grid;gap:12px;align-content:start">
+      <div style="color:#fff;font-size:17px;letter-spacing:.16em;font-weight:700;padding:4px 8px 8px">PLAN COMPONENTS</div>
+      <div style="background:var(--teal-d);color:#fff;border-radius:14px;padding:18px 22px;font-size:24px;font-weight:800">1. Major Critical Illness</div>
+      <div style="background:#D9F5F8;border-radius:14px;padding:16px 22px;font-size:23px">2. Protection Booster</div>
+      <div style="background:#D9F5F8;border-radius:14px;padding:16px 22px;font-size:23px">3. Living Reward</div>
+      <div style="background:#D9F5F8;border-radius:14px;padding:16px 22px;font-size:23px">4. Wellness Reward</div>
+      <div style="background:#D9F5F8;border-radius:14px;padding:16px 22px;font-size:23px">5. Recovery Allowance</div>
+      <div style="background:#D9F5F8;border-radius:14px;padding:16px 22px;font-size:23px">6. Terminal Illness &amp; Death</div>
+    </div>
+    <div>
+      <div id="cats" style="display:grid;grid-template-columns:1fr 1fr;gap:12px 20px"></div>
+      <div style="display:grid;grid-template-columns:17fr 11fr 13fr;gap:12px;margin-top:40px">
+        <div style="background:var(--gold);color:#fff;border-radius:16px;padding:22px 26px"><div style="font-size:17px;letter-spacing:.12em;font-weight:700;opacity:.85">EARLY CI</div><div style="font-size:26px;font-weight:800;margin-top:6px">Early Stage</div><div class="big" style="font-size:56px;margin-top:8px">17 <span style="font-size:22px;font-weight:600;letter-spacing:0">illnesses</span></div></div>
+        <div style="background:#B0821F;color:#fff;border-radius:16px;padding:22px 26px"><div style="font-size:17px;letter-spacing:.12em;font-weight:700;opacity:.85">EARLY CI</div><div style="font-size:26px;font-weight:800;margin-top:6px">Intermediate</div><div class="big" style="font-size:56px;margin-top:8px">11 <span style="font-size:22px;font-weight:600;letter-spacing:0">illnesses</span></div></div>
+        <div style="background:var(--brown);color:#fff;border-radius:16px;padding:22px 26px"><div style="font-size:17px;letter-spacing:.12em;font-weight:700;opacity:.85">LATE STAGE CI</div><div style="font-size:26px;font-weight:800;margin-top:6px">Late Stage</div><div class="big" style="font-size:56px;margin-top:8px">13 <span style="font-size:22px;font-weight:600;letter-spacing:0">illnesses</span></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--muted);font-size:20px;font-weight:600">
+        <span>Diagnosis</span><div style="flex:1;height:4px;background:linear-gradient(90deg,var(--gold),var(--brown));border-radius:4px;position:relative"><div style="position:absolute;right:-4px;top:-8px;border-left:16px solid var(--brown);border-top:10px solid transparent;border-bottom:10px solid transparent"></div></div><span>Disease progress</span>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">08</div>
+</section>
+
+<!-- 9 PAYOUT -->
+<section class="slide" style="background:var(--paper)">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker teal">How the payout works</div>
+  <h1 class="title">Paid early. Paid again later.</h1>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:36px;margin-top:48px">
+    <div class="card" style="border-left:12px solid var(--gold)">
+      <div class="chip" style="background:var(--gold-soft);color:var(--brown)">STEP 1 · EARLY CI</div>
+      <div style="display:flex;align-items:center;gap:22px;margin-top:30px">
+        <div class="big" style="font-size:100px;color:var(--gold)">50%</div>
+        <div style="font-size:24px;color:var(--muted)">of</div>
+        <div style="border:3px solid #cfd5d9;border-radius:16px;padding:16px 22px;font-size:25px;font-weight:700;line-height:1.3">BSC +<br><span class="r">Protection Booster</span></div>
+      </div>
+      <ul style="margin-top:30px;font-size:22px;line-height:1.45;padding-left:24px;display:grid;gap:10px;color:#33434b">
+        <li>Supports early treatment for early recovery</li>
+        <li>Claimable <b>once</b> (Early or Intermediate Stage)</li>
+        <li>Max <b>RM250,000</b> per lifetime</li>
+        <li>Reduces the remaining BSC + Protection Booster</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:12px solid var(--brown)">
+      <div class="chip" style="background:#EFE6D3;color:var(--brown)">STEP 2 · LATE STAGE CI</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:30px;font-size:22px;font-weight:700;text-align:center;line-height:1.3">
+        <div class="big" style="font-size:72px;color:var(--brown)">100%</div>
+        <div style="border:3px solid #cfd5d9;border-radius:16px;padding:14px 16px">BSC +<br><span class="r">Prot. Booster</span></div>
+        <div style="font-size:48px;color:var(--red)">−</div>
+        <div style="border:3px solid var(--red);border-radius:16px;padding:14px 16px">Paid under<br>Early CI / Angioplasty</div>
+        <div style="font-size:48px;color:var(--teal)">+</div>
+        <div style="border:3px solid var(--teal);border-radius:16px;padding:14px 16px">ISA &amp; IUA<br>(if any)</div>
+      </div>
+      <ul style="margin-top:30px;font-size:22px;line-height:1.45;padding-left:24px;display:grid;gap:10px;color:#33434b">
+        <li>Certificate terminates after a Late Stage CI claim (other than Angioplasty)</li>
+        <li><b>Angioplasty</b> &amp; other invasive treatments for coronary artery disease: 10% of BSC + Protection Booster, max <b>RM25,000</b>, claimable once</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:34px;background:var(--ink);color:#fff;border-radius:24px;padding:28px 40px;display:flex;align-items:center;gap:40px">
+    <div style="font-size:17px;letter-spacing:.14em;font-weight:700;color:#8fa3ac;width:190px">SIMPLE<br>ILLUSTRATION</div>
+    <div style="font-size:24px;color:#c9d4d9">BSC <b style="color:#fff">RM200,000</b></div>
+    <div style="font-size:30px;color:#5f727b">→</div>
+    <div style="font-size:24px;color:#c9d4d9">Early CI pays <b style="color:var(--gold);font-size:34px">RM100,000</b></div>
+    <div style="font-size:30px;color:#5f727b">→</div>
+    <div style="font-size:24px;color:#c9d4d9">Late Stage pays remaining <b style="color:#ff8d84;font-size:34px">RM100,000</b> + ISA/IUA</div>
+  </div>
+  <div class="foot">BSC: Basic Sum Covered · ISA: Individual Special Account · IUA: Investment Unit Account. Illustration assumes no Protection Booster; for explanation only.</div>
+  <div class="pageno">09</div>
+</section>
+
+<!-- 10 ILLNESS LIST -->
+<section class="slide" style="padding-top:80px">
+  <div class="brand" style="top:70px">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker teal">Coverage list</div>
+  <h1 class="title" style="font-size:56px">Covered Major Critical Illnesses</h1>
+  <table id="ill" style="margin-top:30px;font-size:17px;line-height:1.3">
+    <thead>
+      <tr style="color:#fff;font-size:18px">
+        <th style="background:var(--brown);padding:14px;text-align:left;border-radius:14px 0 0 0;width:300px">Category</th>
+        <th style="background:var(--gold);padding:14px;text-align:left">Early Stage <span style="font-weight:500;opacity:.85">· Early CI 50%</span></th>
+        <th style="background:#B0821F;padding:14px;text-align:left">Intermediate Stage <span style="font-weight:500;opacity:.85">· Early CI 50%</span></th>
+        <th style="background:var(--brown);padding:14px;text-align:left;border-radius:0 14px 0 0">Late Stage <span style="font-weight:500;opacity:.85">· 100% of remaining</span></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="foot" style="bottom:36px;right:200px">*Early CI claimable once; reduces BSC + Protection Booster; capped at RM250,000 per lifetime. **Angioplasty & other invasive treatments for CAD: claimable once, 10% of BSC & Protection Booster, max RM25,000.</div>
+  <div class="pageno" style="bottom:36px">10</div>
+</section>
+
+<!-- 11 SUITABILITY -->
+<section class="slide">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="kicker teal">Who it's for</div>
+  <h1 class="title">Is it right for you?</h1>
+  <table id="fit" style="margin-top:48px;font-size:23px;line-height:1.35;border-spacing:0 14px;border-collapse:separate">
+    <thead><tr>
+      <th style="width:360px"></th>
+      <th style="text-align:left;padding:0 30px 6px"><span class="chip" style="background:var(--teal);color:#fff;font-size:22px;padding:12px 28px">✓ Suitable</span></th>
+      <th style="text-align:left;padding:0 30px 6px"><span class="chip" style="background:#fff;color:var(--red);border:3px solid var(--red);font-size:22px;padding:9px 26px">✕ Not suitable</span></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="foot">ANB: Age Next Birthday.</div>
+  <div class="pageno">11</div>
+</section>
+
+<!-- 12 CLOSE -->
+<section class="slide dark">
+  <div class="brand">PRUDENTIAL <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div style="position:absolute;left:120px;top:230px;width:1150px">
+    <div class="kicker" style="color:#ff8d84">Your next step</div>
+    <div class="display" style="font-size:104px;font-weight:800;line-height:1.02;margin-top:26px">One diagnosis shouldn't change <span style="color:#ff8d84">every plan.</span></div>
+    <p style="font-size:32px;color:#c9d4d9;line-height:1.45;margin-top:38px;max-width:980px">Let's review your protection and design a <span class="pn"><span class="p">Pru</span><span class="b">BSN</span></span> Kritikal Care360 plan that fits your income, family and goals.</p>
+  </div>
+  <div style="position:absolute;right:120px;top:300px;width:470px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:32px;padding:44px">
+    <div style="font-size:17px;letter-spacing:.16em;font-weight:700;color:#8fa3ac">YOUR ADVISOR</div>
+    <div style="font-size:40px;font-weight:800;margin-top:16px">[Your name]</div>
+    <div style="font-size:22px;color:#c9d4d9;margin-top:8px">Takaful Advisor · [Agency]</div>
+    <div style="height:1px;background:rgba(255,255,255,.14);margin:28px 0"></div>
+    <div style="font-size:24px;line-height:1.9;color:#e6edf0">📞 [Phone / WhatsApp]<br>✉️ [Email]<br>📍 [Location]</div>
+  </div>
+  <div class="foot" style="max-width:1500px;line-height:1.5">This presentation is a summary for illustration only. Benefits, conditions and exclusions are subject to the terms of the takaful certificate and underwriting. Please refer to the Product Disclosure Sheet and certificate document for full details.</div>
+</section>
+
+</div>
+
+<script>
+/* ---------- data ---------- */
+const gap = [
+  ["Lump sum payout upon CI","ok","Normally available","Major Critical Illness benefit"],
+  ["Early CI","ok","Normally available","Early & Intermediate Stage — 28 illnesses"],
+  ["Increasing CI coverage","no","Available, but not for CI","Protection Booster — auto increase, no underwriting"],
+  ["Payout after late-stage CI","no","Not available","Living Reward — rewards upon survivorship"],
+  ["Any benefit if no claims?","mid","Normally just cash value","Wellness Reward upon maturity (guaranteed)"],
+];
+const gb = document.querySelector('#gap tbody');
+const icon = {ok:['#3E8E4E','✓'],no:['#E0362C','✕'],mid:['#D9A21B','…']};
+gap.forEach(([need,s,mkt,us])=>{
+  const [c,i]=icon[s];
+  gb.insertAdjacentHTML('beforeend',`<tr>
+    <td style="padding:10px 0"><div style="background:var(--teal);color:#fff;font-weight:800;border-radius:16px 0 0 16px;padding:33px 28px">${need}</div></td>
+    <td style="padding:10px 0"><div style="background:#fff;border-top:3px solid ${c};border-bottom:3px solid ${c};padding:30px 28px;display:flex;align-items:center;gap:16px;color:#33434b">
+      <span style="width:38px;height:38px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none">${i}</span>${mkt}</div></td>
+    <td style="padding:10px 0"><div style="background:var(--ink);color:#fff;border-radius:0 16px 16px 0;padding:27px 28px;display:flex;align-items:center;gap:16px;font-weight:600">
+      <span style="width:38px;height:38px;border-radius:50%;background:#3E8E4E;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none">✓</span>${us}</div></td></tr>`);
+});
+
+const benefits = [
+  ["01","#E0362C","Major Critical Illness Benefit","From early to late stage CI.",false],
+  ["02","#2F95A3","Protection that Grows Over Time","Auto increase in sum covered, without underwriting.",true],
+  ["03","#6B3FA0","Wellness Reward upon Maturity","Guaranteed no-claims reward upon maturity.",true],
+  ["04","#3FA7D6","Support Beyond Survival","Rewards upon survivorship of late-stage CI — embrace life beyond recovery.",true],
+  ["05","#3A5579","Recovery Allowance","Major surgery & ICU admission, for any illness & condition.",false],
+  ["06","#E39431","Terminal Illness & Death Benefits","Protection for your loved ones.",false],
+  ["07","#3E6B34","VAS: Case Management & Islamic Spiritual Support","End-to-end care, guidance, emotional & mental support.",false],
+];
+const bw = document.getElementById('benefits');
+benefits.forEach(([n,c,t,d,first],idx)=>{
+  bw.insertAdjacentHTML('beforeend',`<div style="position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px 32px;min-height:${idx<4?330:300}px;box-shadow:0 20px 50px -34px rgba(15,26,32,.4);${idx==4?'grid-column:1':''}">
+    <div style="position:absolute;left:0;top:28px;bottom:28px;width:8px;border-radius:0 6px 6px 0;background:${c}"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="big" style="font-size:64px;color:${c}">${n}</div>
+      ${first?'<span class="chip" style="background:#FFF3D6;color:#8a6410;font-size:15px">★ 1ST IN MARKET</span>':''}
+    </div>
+    <div style="font-size:29px;font-weight:800;line-height:1.15;margin-top:20px;color:${c}">${t}</div>
+    <div style="font-size:21px;line-height:1.45;color:var(--muted);margin-top:14px">${d}</div></div>`);
+});
+// 8th cell: summary tile
+bw.insertAdjacentHTML('beforeend',`<div style="background:var(--ink);border-radius:26px;padding:34px 32px;color:#fff;display:flex;flex-direction:column;justify-content:center">
+  <div class="big" style="font-size:88px">360°</div><div style="font-size:26px;line-height:1.35;color:#c9d4d9;margin-top:12px">Before, during and <b style="color:#fff">after</b> a critical illness.</div></div>`);
+
+const cats=["Cancer","Heart Attack","Coronary Artery Disease","Coronary Artery Surgery","Stroke","Lung Disease","Kidney Failure","Alzheimer's / Severe Dementia","Autoimmune Disease","Loss of Independent Existence"];
+const order=[0,5,1,6,2,7,3,8,4,9];
+const cw=document.getElementById('cats');
+order.forEach(i=>cw.insertAdjacentHTML('beforeend',`<div style="display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-size:24px;font-weight:700">
+  <span style="width:44px;height:44px;border-radius:12px;background:${i<5?'var(--red-soft)':'var(--teal-soft)'};color:${i<5?'var(--red)':'var(--teal-d)'};display:grid;place-items:center;font-size:20px;flex:none">${i+1}</span>${cats[i]}</div>`));
+
+const ill=[
+ ["Cancer",["Carcinoma In-Situ","Early Bladder Cancer","Early Chronic Lymphocytic Leukemia","Early Melanoma"],["Carcinoma In-Situ of Specified Organs Treated with Radical Surgery"],["Cancer"]],
+ ["Heart Attack",["Cardiac Pacemaker Insertion","Pericardial Diseases"],["Cardiac Defibrillator Insertion"],["Heart Attack"]],
+ ["Coronary Artery Disease",["Mild Coronary Artery Disease"],["Moderate Coronary Artery Disease"],["Serious Coronary Artery Disease","**Angioplasty & Other Invasive Treatments for CAD"]],
+ ["Coronary Artery Surgery",["Transmyocardial Laser Therapy"],["Minimally Invasive Direct Coronary Artery Bypass Grafting (MIDCAB)"],["Coronary Artery By-Pass Surgery"]],
+ ["Stroke",["Brain Aneurysm Surgery","Cerebral Shunt Insertion"],["Carotid Artery Surgery","Stroke Treatment by Carotid Angioplasty & Stent Placement"],["Stroke — permanent neurological deficit with persisting clinical symptoms"]],
+ ["Lung Disease",["Severe Asthma","Insertion of Vena Cava"],["Surgical Removal of One Lung"],["End Stage Lung Disease","Severe Pulmonary Fibrosis"]],
+ ["Kidney Failure",["Surgical Removal of One Kidney"],["Chronic Kidney Disease"],["Kidney Failure — requiring dialysis or kidney transplant"]],
+ ["Alzheimer's / Severe Dementia",["Diagnosis of Dementia incl. Alzheimer's Disease"],["Moderately Severe Dementia incl. Alzheimer's Disease"],["Alzheimer's Disease / Severe Dementia"]],
+ ["Autoimmune Disease",["Early Progressive Scleroderma","Moderately Severe SLE with Lupus Nephritis"],["Progressive Scleroderma with CREST Syndrome"],["Progressive Scleroderma","SLE with Severe Kidney Complications"]],
+ ["Loss of Independent Existence",["Loss of Fingers"],["Loss of Independent Existence (Intermediate Stage)"],["Loss of Independent Existence"]],
+];
+const ib=document.querySelector('#ill tbody');
+const li=a=>a.map(x=>`<div style="padding-left:16px;text-indent:-14px">• ${x}</div>`).join('');
+ill.forEach(([c,e,m,l],i)=>ib.insertAdjacentHTML('beforeend',`<tr style="background:${i%2?'#fff':'#F7F5F1'}">
+ <td style="padding:9px 14px;font-weight:800;font-size:19px;border-bottom:1px solid var(--line)"><span style="color:var(--gold);margin-right:10px">${String(i+1).padStart(2,'0')}</span>${c}</td>
+ <td style="padding:9px 14px;border-bottom:1px solid var(--line)">${li(e)}</td>
+ <td style="padding:9px 14px;border-bottom:1px solid var(--line)">${li(m)}</td>
+ <td style="padding:9px 14px;border-bottom:1px solid var(--line);font-weight:600">${li(l)}</td></tr>`));
+
+const fit=[
+ ["Customer profile","Those seeking a CI plan that provides income replacement and financial stability through every stage of a health crisis, with enhanced protection and added value.","Those seeking a comprehensive medical plan, a pure savings plan or a pure family takaful plan."],
+ ["Target segment","Mass affluent, affluent and high net worth.","N/A"],
+ ["Life stage","Young adult, young family & matured family.","Prenatal"],
+ ["Vulnerable customer","Subject to underwriting — pre-existing conditions may be excluded.","Subject to underwriting — may carry high loading or be declined."],
+ ["Age range","1 – 60 ANB","Prenatal and above 60 ANB"],
+];
+const fb=document.querySelector('#fit tbody');
+fit.forEach(([k,s,u])=>fb.insertAdjacentHTML('beforeend',`<tr>
+ <td style="background:linear-gradient(90deg,var(--teal-d),var(--teal));color:#fff;font-weight:800;font-size:25px;padding:22px 30px;border-radius:18px 0 0 18px">${k}</td>
+ <td style="background:var(--teal-soft);padding:22px 30px">${s}</td>
+ <td style="background:#F4F5F6;padding:22px 30px;border-radius:0 18px 18px 0;color:#4a5960">${u}</td></tr>`));
+
+/* cover ring: 7 arcs */
+(function(){
+  const svg=document.getElementById('ring'),cx=350,cy=350,R=270,w=54,cols=benefits.map(b=>b[1]);
+  const pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  let html=`<circle cx="${cx}" cy="${cy}" r="${R+60}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/>`;
+  const seg=2*Math.PI/7,gapA=0.07;
+  cols.forEach((c,i)=>{
+    const a0=-Math.PI/2+i*seg+gapA/2,a1=a0+seg-gapA;
+    const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R);
+    html+=`<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="butt"/>`;
+    const [tx,ty]=pt((a0+a1)/2,R);
+    html+=`<text x="${tx}" y="${ty+8}" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Inter">${benefits[i][0]}</text>`;
+  });
+  html+=`<text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#fff" font-size="150" font-weight="800" font-family="Inter Display,Inter" letter-spacing="-6">360</text>
+         <text x="${cx}" y="${cy+76}" text-anchor="middle" fill="#9fb0b8" font-size="22" font-weight="700" letter-spacing="6" font-family="Inter">7 KEY BENEFITS</text>`;
+  svg.innerHTML=html;
+})();
+
+/* ---------- navigation ---------- */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+const print=new URLSearchParams(location.search).has('print');
+function rescale(){const s=Math.min(innerWidth/1920,innerHeight/1080);slides.forEach(el=>el.style.transform=`translate(-50%,-50%) scale(${s})`)}
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));location.hash=cur+1}
+if(print){
+  document.body.style.background='#fff';
+  const d=document.getElementById('deck');d.style.cssText='width:1920px;height:auto;overflow:visible';
+  slides.forEach(s=>{s.style.cssText+='position:relative;left:0;top:0;transform:none;display:block;page-break-after:always;break-after:page'});
+}else{
+  addEventListener("resize",rescale);rescale();
+  show((parseInt(location.hash.slice(1))||1)-1);
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1)});
+  document.getElementById('deck').addEventListener('click',e=>show(cur+(e.clientX>innerWidth/2?1:-1)));
+}
+</script>
+</body>
+</html>
