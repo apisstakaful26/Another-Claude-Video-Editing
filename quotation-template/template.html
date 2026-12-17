@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Sebut Harga</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2933; font-size: 9.5pt; line-height: 1.32; background: #fff; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 11mm 13mm 18mm; position: relative; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  :root { --red: #d8343a; --teal: #2f8f99; --ink: #1f2933; --soft: #f3f6f8; --line: #dfe5ea; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid var(--red); padding-bottom: 8px; margin-bottom: 14px; }
+  .brand { font-weight: 800; font-size: 13pt; letter-spacing: .3px; }
+  .brand .r { color: var(--red); } .brand .t { color: var(--teal); }
+  .brand small { display: block; font-weight: 500; font-size: 8.5pt; color: #6b7785; letter-spacing: 2px; }
+  .doc { text-align: right; font-size: 8.5pt; color: #6b7785; }
+  .doc b { display: block; font-size: 15pt; color: var(--ink); letter-spacing: .5px; }
+
+  h1 { font-size: 20pt; margin-bottom: 2px; }
+  h1 span { color: var(--teal); }
+  .sub { color: #6b7785; margin-bottom: 12px; }
+
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; background: var(--soft); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .info div { font-size: 9.5pt; } .info label { display: block; color: #6b7785; font-size: 8pt; text-transform: uppercase; letter-spacing: .6px; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .card.main { background: var(--red); color: #fff; border: none; }
+  .card label { font-size: 8pt; text-transform: uppercase; letter-spacing: .6px; opacity: .8; }
+  .card .v { font-size: 19pt; font-weight: 800; line-height: 1.1; }
+  .card .v small { font-size: 10pt; font-weight: 600; }
+  .card .n { font-size: 8.5pt; opacity: .85; }
+
+  h2 { font-size: 11.5pt; color: var(--teal); text-transform: uppercase; letter-spacing: .8px; margin: 10px 0 5px; border-left: 4px solid var(--teal); padding-left: 8px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 4px 8px; font-weight: 600; font-size: 8.5pt; }
+  td { padding: 3.5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.sub td { background: var(--soft); font-weight: 700; }
+  tr.total td { background: var(--red); color: #fff; font-weight: 800; font-size: 10.5pt; }
+  .muted { color: #6b7785; font-size: 8.5pt; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .box h3 { font-size: 10pt; margin-bottom: 4px; }
+  .box ul { padding-left: 16px; font-size: 8.6pt; } .box li { margin: 2px 0; }
+  .tag { display: inline-block; background: var(--teal); color: #fff; font-size: 7.5pt; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+
+  .warn { background: #fdecec; border: 1px solid #f3c1c3; border-radius: 8px; padding: 8px 12px; font-size: 8.5pt; margin-top: 12px; }
+  .warn b { color: var(--red); }
+  footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; border-top: 1px solid var(--line); padding-top: 6px; font-size: 7.5pt; color: #6b7785; display: flex; justify-content: space-between; gap: 12px; }
+  .sign { margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .sign .who { font-size: 9.5pt; } .sign .who b { display: block; font-size: 11pt; }
+</style>
+
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Data diisi oleh render.js daripada fail JSON (window.Q). */
+const Q = window.Q;
+const A = Q.agen;
+const esc = s => String(s ?? '');
+const header = sub => `<header>
+  <div class="brand"><span class="r">PRUDENTIAL</span> <span class="t">BSN</span><small>TAKAFUL</small></div>
+  <div class="doc"><b>SEBUT HARGA</b>${sub}</div></header>`;
+const ul = items => `<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+
+function rowsSumbangan(){
+  return Q.sumbangan.map(r=>{
+    if(r.jenis==='sub')   return `<tr class="sub"><td colspan="3">${r.label}</td><td class="num">${r.rm}</td></tr>`;
+    if(r.jenis==='total') return `<tr class="total"><td colspan="3">${r.label}</td><td class="num">${r.rm}</td></tr>`;
+    const rm = r.rowspan ? `<td class="num muted" rowspan="${r.rowspan}" style="vertical-align:middle">${r.rm}</td>`
+             : (r.rm===null ? '' : `<td class="num">${esc(r.rm)}</td>`);
+    return `<tr><td>${r.pelan}</td><td>${esc(r.perlindungan)}</td><td class="num">${esc(r.tempoh)}</td>${rm}</tr>`;
+  }).join('');
+}
+
+const p1 = `<section class="page">
+  ${header('Ringkasan Pelan Takaful · '+Q.tarikh)}
+  <h1>${Q.pelan.nama1} <span>${Q.pelan.nama2}</span></h1>
+  <p class="sub">${Q.pelan.tagline}</p>
+  <div class="info">${Q.maklumat.map(m=>`<div><label>${m[0]}</label>${m[1]}</div>`).join('')}</div>
+  <div class="hero">${Q.hero.map((h,i)=>`<div class="card${i===0?' main':''}"><label>${h.label}</label>
+     <div class="v"${i? ' style="color:var(--teal)"':''}>${h.nilai}</div><div class="n">${h.nota}</div></div>`).join('')}</div>
+  <h2>Pecahan Sumbangan</h2>
+  <table><tr><th>Pelan / Rider</th><th>Perlindungan</th><th class="num">Tempoh</th><th class="num">RM / bulan</th></tr>${rowsSumbangan()}</table>
+  <h2>${Q.manfaatTajuk || 'Manfaat Pelan'}</h2>
+  <div class="grid2">${Q.manfaat.map(b=>`<div class="box"><h3>${b.tajuk}${b.tag?` <span class="tag">${b.tag}</span>`:''}</h3>${ul(b.isi)}</div>`).join('')}</div>
+  <footer><span>Ringkasan ini disediakan berdasarkan Ilustrasi Jualan rasmi ${Q.pelan.nama1} ${Q.pelan.nama2}. Sila rujuk Ilustrasi Jualan &amp; dokumen sijil untuk terma penuh.</span><span>1 / 2</span></footer>
+</section>`;
+
+const med = Q.perubatan ? `<h2 style="margin-top:0">${Q.perubatan.tajuk}</h2>
+  <table><tr><th>Manfaat</th><th class="num">Had</th></tr>
+  ${Q.perubatan.baris.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</table>
+  <p class="muted" style="margin-top:4px">${Q.perubatan.nota||''}</p>` : '';
+
+const nt = Q.nilaiTunai ? `<h2>Unjuran Nilai Tunai Sijil <span class="muted" style="text-transform:none;letter-spacing:0">(tidak dijamin)</span></h2>
+  <table><tr><th>Akhir tahun sijil</th><th class="num">Jumlah sumbangan dibayar</th><th class="num">Nilai tunai – Senario X</th><th class="num">Nilai tunai – Senario Y</th></tr>
+  ${Q.nilaiTunai.baris.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('')}</table>
+  <p class="muted" style="margin-top:4px">${Q.nilaiTunai.nota}</p>` : '';
+
+const p2 = `<section class="page">
+  ${header(Q.namaPelanggan)}
+  ${med}${nt}
+  <div class="warn"><b>Pengecualian utama (tidak menyeluruh):</b> ${Q.pengecualian}</div>
+  <div class="sign">
+    <div class="who">Disediakan oleh<b>${A.nama}</b>${A.jawatan}<br>Tel: <b style="display:inline;font-size:10pt">${A.tel}</b></div>
+    <div class="muted" style="text-align:right">Sebut harga ini adalah ringkasan.<br>Ilustrasi Jualan rasmi PruBSN mengatasi dokumen ini.</div>
+  </div>
+  <footer><span>Prudential BSN Takaful Berhad ("PruBSN") adalah pengendali takaful yang berdaftar di bawah Akta Perkhidmatan Kewangan Islam 2013 dan dikawalselia oleh Bank Negara Malaysia.</span><span>2 / 2</span></footer>
+</section>`;
+
+document.getElementById('root').innerHTML = p1 + p2;
+</script>
+</body>
+</html>
