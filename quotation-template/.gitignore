@@ -1,0 +1,3 @@
+output/
+data/*
+!data/contoh_asas360.json

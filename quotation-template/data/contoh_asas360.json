@@ -1,0 +1,74 @@
+{
+  "namaFail": "Sebut_Harga_Contoh_Asas360",
+  "tarikh": "1 Januari 2027",
+  "namaPelanggan": "Nama Anak Bin Nama Bapa",
+  "agen": {
+    "nama": "D Mohd Hafizuddin Bin D Kamarudin",
+    "jawatan": "Perunding Takaful, Prudential BSN Takaful",
+    "tel": "019-497 2082"
+  },
+  "pelan": { "nama1": "PruBSN", "nama2": "Asas360", "tagline": "Pelan perlindungan menyeluruh + simpanan pendidikan untuk anak" },
+  "maklumat": [
+    ["Orang yang dilindungi", "Nama Anak Bin Nama Bapa"],
+    ["Pencarum (ibu)", "Nama Ibu Binti Nama Bapa"],
+    ["Tempoh perlindungan", "64 tahun"],
+    ["Disediakan oleh", "D Mohd Hafizuddin Bin D Kamarudin"]
+  ],
+  "hero": [
+    { "label": "Sumbangan bulanan", "nilai": "RM305<small>.00</small>", "nota": "≈ RM10 sehari · RM3,660 setahun" },
+    { "label": "Had perubatan (Smart Value Point)", "nilai": "RM1 juta", "nota": "Bilik &amp; penginapan RM200 sehari" },
+    { "label": "Perlindungan kematian / TPD", "nilai": "RM25,000", "nota": "+ nilai tunai sijil (kematian)" }
+  ],
+  "sumbangan": [
+    { "pelan": "<b>PruBSN Asas360</b> (pelan asas)", "perlindungan": "Kematian &amp; TPD RM25,000", "tempoh": "64 thn", "rm": "191.00" },
+    { "pelan": "<b>Health360</b> (kad perubatan)", "perlindungan": "Bilik RM200/hari · SVP RM1,000,000 · Deductible RM500", "tempoh": "64 thn", "rm": "termasuk", "rowspan": 3 },
+    { "pelan": "<b>Hospital Cash Benefit</b>", "perlindungan": "2 unit – RM100 sehari (ICU RM200)", "tempoh": "64 thn", "rm": null },
+    { "pelan": "<b>Contributor Parent Protect</b>", "perlindungan": "RM3,012 setahun jika ibu/bapa meninggal, TPD atau penyakit kritikal", "tempoh": "19 thn", "rm": null },
+    { "pelan": "Sumbangan Allocator", "perlindungan": "", "tempoh": "", "rm": "60.00" },
+    { "jenis": "sub", "label": "Sumbangan Perlindungan + Allocator", "rm": "251.00" },
+    { "pelan": "<b>Takaful Saver Impian / Takaful Saver</b>", "perlindungan": "95% dilaburkan ke Dana Takafulink", "tempoh": "13 / 51 thn", "rm": "54.00" },
+    { "jenis": "sub", "label": "Sumbangan Pelaburan", "rm": "54.00" },
+    { "jenis": "total", "label": "JUMLAH BAYARAN BULANAN", "rm": "RM305.00" }
+  ],
+  "manfaatTajuk": "Manfaat Pelan Asas",
+  "manfaat": [
+    { "tajuk": "Kematian &amp; Hilang Upaya Kekal (TPD)", "isi": ["Kematian: <b>RM25,000 + nilai tunai sijil</b>", "TPD: <b>RM25,000</b> (sehingga umur 70 / tamat sijil)", "Nilai matang: nilai tunai sijil"] },
+    { "tajuk": "Bonus Kasih", "tag": "SETIAP 10 TAHUN", "isi": ["<b>RM250</b> (1% daripada RM25,000) dimasukkan ke akaun pelaburan setiap 10 tahun", "Syarat: sijil aktif &amp; tiada pengeluaran PUA dalam tempoh 10 tahun tersebut"] },
+    { "tajuk": "Contributor Parent Protect", "tag": "WAIVER", "isi": ["Jika ibu/bapa <b>meninggal dunia, TPD atau didiagnos 1 daripada 42 penyakit kritikal</b>, PruBSN bayar <b>RM3,012 setahun</b> (sumbangan perlindungan + allocator)", "Dibayar sehingga anak berumur 25 tahun – perlindungan anak tetap berjalan"] },
+    { "tajuk": "Hospital Cash Benefit (2 unit)", "isi": ["Tunai harian hospital: <b>RM100 sehari</b>", "ICU / CCU: <b>RM200 sehari</b>", "Maksimum 150 hari setahun, 500 hari sepanjang hayat", "Ganjaran Kesejahteraan <b>RM100</b> jika tiada tuntutan 2 tahun berturut-turut"] }
+  ],
+  "perubatan": {
+    "tajuk": "Health360 – Kad Perubatan",
+    "baris": [
+      ["Smart Value Point (had tahunan)", "<b>RM1,000,000</b>"],
+      ["Bilik &amp; Penginapan Hospital (maksimum 150 hari setahun)", "<b>RM200 sehari</b>"],
+      ["ICU / CCU (maksimum 150 hari setahun)", "Seperti Yang Dicaj"],
+      ["Rawatan &amp; pembedahan, lawatan pakar, penjaga harian, ambulans", "Seperti Yang Dicaj"],
+      ["Rawatan sebelum &amp; selepas masuk hospital (120 hari)", "Seperti Yang Dicaj"],
+      ["Pemindahan organ utama (sekali seumur hidup)", "Seperti Yang Dicaj"],
+      ["Rawatan kanser &amp; dialisis pesakit luar", "Seperti Yang Dicaj, hingga RM1.5 juta seumur hidup"],
+      ["Pembedahan harian / prosedur jagaan harian", "Seperti Yang Dicaj"],
+      ["Pesakit luar: denggi, influenza, campak, chikungunya, HFMD", "Hingga RM2,000 setiap hilang upaya"],
+      ["Pesakit luar penyakit utama kanak-kanak (radang paru-paru, bronkitis, gastroenteritis dll.)", "Hingga RM2,000 setiap hilang upaya"],
+      ["Elaun pesakit luar untuk ibu bapa (maksimum 3 hari)", "RM50 sehari"],
+      ["Elaun tunai harian Hospital Kerajaan Malaysia", "RM100 sehari"],
+      ["Rawatan kecemasan pesakit luar akibat kemalangan", "Hingga RM2,000 setahun"],
+      ["Kanta intraokular", "Hingga RM8,000 seumur hidup"],
+      ["Pendapat perubatan kedua (pakar bertaraf dunia) · Bantuan kecemasan seluruh dunia", "Ya"],
+      ["Pendapat kedua dalam Malaysia", "Hingga RM1,000 setahun"]
+    ],
+    "nota": "Deductible RM500 setiap tahun rider (bilik &amp; penginapan serta hospital &amp; pembedahan). Co-takaful 5% bagi manfaat pesakit luar tertentu (maksimum RM500 setahun). Melebihi Smart Value Point, PruBSN bayar 80% kos yang layak."
+  },
+  "nilaiTunai": {
+    "baris": [
+      ["Tahun 10", "RM36,600", "RM14,413", "RM16,003"],
+      ["Tahun 20", "RM73,200", "RM24,915", "RM30,766"],
+      ["Tahun 30", "RM109,800", "RM43,865", "RM62,988"],
+      ["Tahun 40", "RM146,400", "RM59,866", "RM103,169"],
+      ["Tahun 50", "RM183,000", "RM73,029", "RM154,881"],
+      ["Tahun 64 (matang)", "RM234,240", "RM56,883", "RM221,688"]
+    ],
+    "nota": "Nilai tunai sebenar bergantung kepada prestasi Dana Takafulink dan boleh lebih rendah daripada unjuran. Jumlah sumbangan dikira pada RM3,660 setahun. Sebahagian besar sumbangan digunakan untuk kos perlindungan (Tabarru', rider perubatan) — ini pelan perlindungan, bukan simpanan semata-mata."
+  },
+  "pengecualian": "Keadaan Sedia Ada yang tidak didedahkan; penyakit spesifik dalam 120 hari pertama &amp; penyakit dalam 30 hari pertama (Tempoh Menunggu, kecuali kemalangan); keadaan sejak lahir/keturunan; pemeriksaan rutin; bunuh diri dalam tahun pertama (bayar nilai tunai sahaja). Sila rujuk dokumen sijil untuk senarai penuh."
+}
